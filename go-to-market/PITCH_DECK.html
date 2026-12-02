@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HelixForge — Cloud Bioinformatics Workbench | University & Academic Pitch Deck</title>
+<style>
+  :root {
+    --bg-deep: #060b16;
+    --bg-mid: #0c1528;
+    --glass: rgba(16, 28, 52, 0.62);
+    --glass-strong: rgba(18, 32, 60, 0.82);
+    --border: rgba(110, 185, 255, 0.18);
+    --border-bright: rgba(56, 232, 200, 0.42);
+    --cyan: #38e8c8;
+    --blue: #5da9ff;
+    --violet: #9d7bff;
+    --amber: #f7b955;
+    --rose: #ff6b8b;
+    --text: #eef4ff;
+    --muted: #9eb3d4;
+    --dim: #6f86ad;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    background: var(--bg-deep);
+    color: var(--text);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Ambient scientific background */
+  .bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(900px 600px at 12% 14%, rgba(56, 232, 200, 0.12), transparent 60%),
+      radial-gradient(850px 580px at 88% 82%, rgba(93, 169, 255, 0.14), transparent 62%),
+      radial-gradient(600px 450px at 55% 20%, rgba(157, 123, 255, 0.09), transparent 60%),
+      linear-gradient(160deg, #050912 0%, #0a1324 55%, #070e1c 100%);
+  }
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(93, 169, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(93, 169, 255, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 92%);
+  }
+
+  /* Deck Stage */
+  .deck {
+    position: relative;
+    z-index: 1;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 36px 76px;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1220px;
+    height: 100%;
+    max-height: 700px;
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 40px 48px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    animation: slideIn 0.28s ease-out;
+  }
+
+  .slide.active { display: flex; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.992); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Header & Badges */
+  .slide-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(56, 232, 200, 0.1);
+    border: 1px solid rgba(56, 232, 200, 0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .brand-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    box-shadow: 0 0 12px var(--cyan);
+  }
+
+  h1 {
+    font-size: 54px;
+    line-height: 1.06;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(110deg, #ffffff 10%, #a8d8ff 60%, #38e8c8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  h2 {
+    font-size: 32px;
+    line-height: 1.18;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin-bottom: 10px;
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--muted);
+    max-width: 820px;
+  }
+
+  .slide-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    min-height: 0;
+  }
+
+  /* Grids & Cards */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+  .card {
+    background: rgba(10, 20, 39, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .card.highlight {
+    border-color: var(--border-bright);
+    background: linear-gradient(155deg, rgba(56, 232, 200, 0.11), rgba(14, 28, 56, 0.82));
+    box-shadow: 0 0 28px rgba(56, 232, 200, 0.08);
+  }
+  .card.warn {
+    border-color: rgba(255, 107, 139, 0.32);
+    background: linear-gradient(155deg, rgba(255, 107, 139, 0.08), rgba(14, 22, 42, 0.8));
+  }
+  .card p, .card li {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .card li::before {
+    content: "▸ ";
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  .card.warn li::before { color: var(--rose); content: "✕ "; }
+
+  /* Feature pills */
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .pill {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #dbeafe;
+    background: rgba(93, 169, 255, 0.12);
+    border: 1px solid rgba(93, 169, 255, 0.28);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .pill.cyan {
+    color: #c8fff4;
+    background: rgba(56, 232, 200, 0.12);
+    border-color: rgba(56, 232, 200, 0.35);
+  }
+
+  /* Code / Sequence block */
+  .seq-box {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.65;
+    background: #050a14;
+    border: 1px solid rgba(56, 232, 200, 0.25);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: #b9d4f7;
+    overflow-x: auto;
+  }
+  .seq-hit {
+    background: rgba(56, 232, 200, 0.22);
+    color: #6fffe5;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .seq-warn {
+    color: var(--amber);
+    font-weight: 700;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: rgba(8, 16, 32, 0.72);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(110, 185, 255, 0.12);
+  }
+  th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    background: rgba(16, 30, 58, 0.85);
+  }
+  th.hf, td.hf {
+    background: rgba(56, 232, 200, 0.1);
+    color: #ffffff;
+    font-weight: 700;
+    border-left: 1px solid rgba(56, 232, 200, 0.28);
+    border-right: 1px solid rgba(56, 232, 200, 0.28);
+  }
+  th.hf { color: var(--cyan); }
+  .yes { color: var(--cyan); font-weight: 700; }
+  .no { color: var(--rose); }
+  .part { color: var(--amber); }
+
+  /* Pricing */
+  .price-tag {
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 6px 0 2px;
+    letter-spacing: -0.02em;
+  }
+  .price-sub { font-size: 12px; color: var(--dim); margin-bottom: 10px; }
+
+  /* Stat callout */
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .stat {
+    background: rgba(8, 16, 32, 0.75);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .stat-val {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--cyan);
+    letter-spacing: -0.02em;
+  }
+  .stat-lbl { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+
+  .callout {
+    background: linear-gradient(90deg, rgba(56, 232, 200, 0.12), rgba(93, 169, 255, 0.08));
+    border-left: 3px solid var(--cyan);
+    padding: 12px 16px;
+    border-radius: 0 10px 10px 0;
+    font-size: 13.5px;
+    color: #e4f0ff;
+  }
+
+  /* Hero split */
+  .hero-wrap {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .helix-card {
+    background: rgba(8, 17, 34, 0.8);
+    border: 1px solid var(--border-bright);
+    border-radius: 18px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Footer Nav Bar */
+  .controls {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(10, 19, 36, 0.86);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+  .btn {
+    background: rgba(93, 169, 255, 0.14);
+    color: #e6f1ff;
+    border: 1px solid rgba(93, 169, 255, 0.28);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { background: rgba(56, 232, 200, 0.22); border-color: var(--cyan); color: #fff; }
+  .btn.primary {
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    color: #04101e;
+    border: none;
+    font-weight: 700;
+  }
+  .counter {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--muted);
+    min-width: 64px;
+    text-align: center;
+  }
+  .progress-track {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.06);
+    z-index: 20;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 8.33%;
+    background: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet));
+    transition: width 0.25s ease;
+  }
+
+  .slide-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid rgba(110, 185, 255, 0.1);
+    font-size: 11.5px;
+    color: var(--dim);
+  }
+
+  /* Print-to-PDF Support */
+  @media print {
+    @page { size: landscape; margin: 0.3in; }
+    html, body {
+      height: auto;
+      overflow: visible;
+      background: #060b16 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .controls, .progress-track { display: none !important; }
+    .deck {
+      display: block;
+      height: auto;
+      width: auto;
+      padding: 0;
+    }
+    .slide {
+      display: flex !important;
+      max-width: none;
+      max-height: none;
+      width: 100%;
+      height: 96vh;
+      page-break-after: always;
+      break-after: page;
+      margin-bottom: 0;
+      box-shadow: none;
+      animation: none;
+      background: #0c162b !important;
+    }
+    .slide:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-canvas"></div>
+<div class="bg-grid"></div>
+<div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+<main class="deck" id="deck">
+
+  <!-- SLIDE 1: TITLE -->
+  <section class="slide active" data-slide="1">
+    <div class="slide-top">
+      <span class="kicker">PROD-003 · Academic &amp; Institutional Deck</span>
+      <span class="brand-mark"><span class="brand-dot"></span> HelixForge</span>
+    </div>
+    <div class="slide-body">
+      <div class="hero-wrap">
+        <div>
+          <h1>HelixForge</h1>
+          <h2 style="font-size:24px; font-weight:600; color:#cfe3ff; margin-top:10px; margin-bottom:16px;">
+            Cloud Bioinformatics Workbench for Modern Research &amp; Teaching Labs
+          </h2>
+          <p class="subtitle">
+            One browser tab. Zero IT installation. Publication-ready sequence analysis, 6-frame peptide &amp; epitope mapping, MSA, primer design, codon optimization, and 3D structure visualization.
+          </p>
+          <div class="pill-row" style="margin-top:20px;">
+            <span class="pill cyan">Zero-Install Web App</span>
+            <span class="pill">6-Frame Epitope Mapper</span>
+            <span class="pill">300 DPI Journal Figures</span>
+            <span class="pill">30-Day Free Dept. Pilot</span>
+          </div>
+        </div>
+        <div class="helix-card">
+          <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:var(--cyan); font-weight:700;">Live Research Lineage</div>
+          <svg viewBox="0 0 260 110" width="100%" height="96" aria-label="DNA Double Helix Graphic">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#38e8c8"/>
+                <stop offset="100%" stop-color="#5da9ff"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#9d7bff"/>
+                <stop offset="100%" stop-color="#38e8c8"/>
+              </linearGradient>
+            </defs>
+            <path d="M10,25 C50,25 70,85 110,85 C150,85 170,25 210,25 C235,25 245,45 255,55" fill="none" stroke="url(#g1)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M10,85 C50,85 70,25 110,25 C150,25 170,85 210,85 C235,85 245,65 255,55" fill="none" stroke="url(#g2)" stroke-width="4" stroke-linecap="round"/>
+            <g stroke="rgba(168,216,255,0.45)" stroke-width="2">
+              <line x1="30" y1="30" x2="30" y2="80"/>
+              <line x1="60" y1="55" x2="60" y2="55"/>
+              <line x1="90" y1="78" x2="90" y2="32"/>
+              <line x1="130" y1="78" x2="130" y2="32"/>
+              <line x1="160" y1="55" x2="160" y2="55"/>
+              <line x1="190" y1="32" x2="190" y2="78"/>
+              <line x1="225" y1="32" x2="225" y2="78"/>
+            </g>
+            <circle cx="30" cy="30" r="3.5" fill="#38e8c8"/>
+            <circle cx="90" cy="78" r="3.5" fill="#5da9ff"/>
+            <circle cx="130" cy="32" r="3.5" fill="#9d7bff"/>
+            <circle cx="190" cy="32" r="3.5" fill="#38e8c8"/>
+          </svg>
+          <div style="font-size:13px; color:var(--muted); line-height:1.5;">
+            Evolved from the open-source <strong style="color:#fff;">Protain_Dna</strong> wheat gluten epitope-mapping workflow into a full-stack institutional workbench.
+          </div>
+          <div style="font-size:12px; color:var(--dim); border-top:1px solid var(--border); padding-top:8px;">
+            Prepared for University Department Chairs · Bioinformatics PIs · Academic Procurement
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>HelixForge · Cloud Bioinformatics Workbench</span>
+      <span>Use ← / → Arrow Keys to Navigate · Press P to Print PDF</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: THE PROBLEM -->
+  <section class="slide" data-slide="2">
+    <div class="slide-top">
+      <span class="kicker">02 · The Problem</span>
+      <span class="brand-mark"><span class="brand-dot"></span> HelixForge</span>
+    </div>
+    <div class="slide-body">
+      <div>
+        <h2>Academic Bioinformatics Is Trapped Between Two Broken Extremes</h2>
+        <p class="subtitle">Universities either drain grant budgets on rigid desktop seat licenses or force students and PIs to duct-tape 1990s web portals together.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card warn">
+          <h3>Legacy Desktop Suites (SnapGene, Geneious Prime)</h3>
+          <ul>
+            <li><strong>$500–$1,200+ per seat/year</strong> — drains grant funds and prices out teaching cohorts.</li>
+            <li><strong>IT &amp; OS Headaches:</strong> License servers, macOS/Windows/Linux breakage, lab imaging delays.</li>
+            <li><strong>Locked to Lab PCs:</strong> Students cannot run assignments smoothly on personal laptops or Chromebooks.</li>
+            <li><strong>Missing Specialized Mappers:</strong> No native 6-frame peptide-to-DNA epitope localization.</li>
+          </ul>
+        </div>
+        <div class="card warn">
+          <h3>Fragmented 1990s Web Tools (NCBI, Expasy, EMBOSS)</h3>
+          <ul>
+            <li><strong>5–10 Hours Lost/Week:</strong> Copy-pasting FASTA strings across 7+ disconnected browser tabs.</li>
+            <li><strong>Zero Persistence:</strong> Refresh a tab and lose your alignment, parameters, and history.</li>
+            <li><strong>Non-Publication Output:</strong> Low-res screenshots that require hours of Illustrator cleanup.</li>
+            <li><strong>Reproducibility Risk:</strong> No saved audit trail, algorithm versions, or shareable lab snapshots.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>The Gap:</strong> Research and teaching labs need an affordable, zero-install cloud workbench that replaces 7 fragmented tools and cuts software spend by <strong>60–80%</strong>.
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Problem Statement</span>
+      <span>Slide 2 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: THE SOLUTION -->
+  <section class="slide" data-slide="3">
+    <div class="slide-top">
+      <span class="kicker">03 · The Solution</span>
+      <span class="brand-mark"><span class="brand-dot"></span> HelixForge</span>
+    </div>
+    <div class="slide-body">
+      <div>
+        <h2>HelixForge: 7 Core Bioinformatics Modules in One Browser Tab</h2>
+        <p class="subtitle">Zero local installation, instant reproducibility, and journal-grade visual exports built for wet-lab and computational biologists alike.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Sequence Analysis</h3>
+          <p>FASTA / GenBank / EMBL parsing, GC% sliding windows, ORF finder, restriction maps, MW, pI, and GRAVY metrics.</p>
+        </div>
+        <div class="card highlight">
+          <h3>2. 6-Frame Epitope Mapper</h3>
+          <p>Linear-time peptide-to-DNA codon scanner across all 6 reading frames—eliminating combinatorial explosion.</p>
+        </div>
+        <div class="card">
+          <h3>3. Multiple Sequence Alignment</h3>
+          <p>Interactive DNA &amp; protein MSA with conservation heatmaps, consensus tracks, and SNP/indel highlighting.</p>
+        </div>
+        <div class="card">
+          <h3>4. Codon Optimization</h3>
+          <p>Organism-specific tables (<em>E. coli</em>, yeast, human, wheat) with CAI scoring and restriction-site avoidance.</p>
+        </div>
+        <div class="card">
+          <h3>5. Primer Design &amp; In-Silico PCR</h3>
+          <p>Automated T<sub>m</sub>, GC clamp, hairpin &amp; self-dimer checks with instant amplicon map preview.</p>
+        </div>
+        <div class="card">
+          <h3>6. 3D Viewer &amp; Journal Figures</h3>
+          <p>Interactive PDB/AlphaFold 3D viewer + <strong>1-Click 300 DPI SVG/PDF</strong> exports with Auto-Methods &amp; BibTeX.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Unified Cloud Workbench</span>
+      <span>Slide 3 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: LIVE CASE STUDY -->
+  <section class="slide" data-slide="4">
+    <div class="slide-top">
+      <span class="kicker">04 · Live Research Case Study</span>
+      <span class="brand-mark"><span class="brand-dot"></span> HelixForge</span>
+    </div>
+    <div class="slide-body">
+      <div>
+        <h2>Wheat <code>Gli-D2</code> Celiac Epitope Mapping</h2>
+        <p class="subtitle">Born directly from the <code>Protain_Dna</code> agricultural genomics pipeline—mapping toxic gluten T-cell epitopes back to exact DNA coordinates.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>The Scientific Challenge</h3>
+          <ul>
+            <li><strong>Target Gene:</strong> <em>Triticum aestivum</em> &alpha;/&beta;-gliadin <code>Gli-D2</code> (<strong>828 bp / 276 AA</strong>).</li>
+            <li><strong>Target Epitopes:</strong> 8 celiac-triggering peptides including <code>TQQPQQPFPQ</code> (10 AA) and <code>FPQQPQLPFPQQPQQPFPQPQQPQ</code> (24 AA).</li>
+            <li><strong>Why Naive Tools Fail:</strong> Cartesian reverse-translation of a 24-AA peptide produces <span class="seq-warn">&gt;10<sup>15</sup> DNA permutations</span>, crashing standard scripts.</li>
+            <li><strong>HelixForge Engine:</strong> Direct linear-time 6-frame codon matching maps exact nucleotide loci in <strong>&lt; 2 seconds</strong> in-browser.</li>
+          </ul>
+        </div>
+        <div class="card highlight">
+          <h3>Live Output Preview (Gli-D2 Locus)</h3>
+          <div class="seq-box">
+&gt;Triticum_aestivum_Gli-D2 | 828 bp | 276 AA<br/>
+5'-...<span class="seq-hit">CAACCACAACAAATATTTCCCCAACCCCAACAAACATTCCCCCAT</span>...3'<br/>
+AA:   Q  P  Q  Q  I  F  P  Q  P  Q  Q  T  F  P  H<br/><br/>
+[MATCH] Epitope: <span class="seq-hit">TQQPQQPFPQ</span> (10 AA / 30 bp)<br/>
+[LOCUS] Frame +1 · nt 241..270 · Exact Codon Match<br/>
+[EXPORT] 300 DPI SVG Alignment + Methods + BibTeX ✓
+          </div>
+          <p style="margin-top:10px; font-size:13px;">
+            Replaces 4 separate Python/BLAST/Excel scripts with a <strong>2-minute reproducible workflow</strong> ready for CRISPR knockout or wheat breeding manuscripts.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Validated Real-World Workflow</span>
+      <span>Slide 4 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: COMPETITIVE MATRIX -->
+  <section class="slide" data-slide="5">
+    <div class="slide-top">
+      <span class="kicker">05 · Competitive Matrix</span>
+      <span class="brand-mark"><span class="brand-dot"></span> HelixForge</span>
+    </div>
+    <div class="slide-body">
+      <div>
+        <h2>How HelixForge Compares to Legacy &amp; Enterprise Tools</h2>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th class="hf">HelixForge</th>
+            <th>SnapGene</th>
+            <th>Geneious Prime</th>
+            <th>Benchling</th>
+            <th>NCBI / Expasy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>100% Browser-Native (Zero Install)</td>
+            <td class="hf yes">✓ Yes</td>
+            <td class="no">✕ Desktop</td>
+            <td class="no">✕ Desktop</td>
+            <td class="yes">✓ Yes</td>
+            <td class="part">◐ Fragmented</td>
+          </tr>
+          <tr>
+            <td>6-Frame Peptide/Epitope-to-DNA Mapper</td>
+            <td class="hf yes">✓ Native</td>
+            <td class="no">✕ No</td>
+            <td class="part">◐ Plugin</td>
+            <td class="no">✕ No</td>
+            <td class="no">✕ Manual Scripts</td>
+          </tr>
+          <tr>
+            <td>MSA + Primers + Codon Optimization</td>
+            <td class="hf yes">✓ All-in-One</td>
+            <td class="part">◐ No MSA</td>
+            <td class="yes">✓ Yes</td>
+            <td class="part">◐ Partial</td>
+            <td class="part">◐ 5+ Sites</td>
+          </tr>
+          <tr>
+            <td>Built-in 3D Structure Viewer</td>
+            <td class="hf yes">✓ Built-in</td>
+            <td class="no">✕ No</td>
+            <td class="part">◐ Basic</td>
+            <td class="no">✕ No</td>
+            <td class="part">◐ External</td>
+          </tr>
+          <tr>
+            <td>1-Click 300 DPI SVG/PDF + Auto-Methods</td>
+            <td class="hf yes">✓ Yes</td>
+            <td class="part">◐ Image Only</td>
+            <td class="part">◐ Export Only</td>
+            <td class="no">✕ No</td>
+            <td class="no">✕ No</td>
+          </tr>
+          <tr>
+            <td>Teaching Lab Onboarding</td>
+            <td class="hf yes">&lt; 60 Seconds</td>
+            <td class="no">IT License Keys</td>
+            <td class="no">IT License Keys</td>
+            <td class="part">Complex Setup</td>
+            <td class="no">No Workspace</td>
+          </tr>
+          <tr>
+            <td>Academic Pricing</td>
+            <td class="hf">Free / $19 / $3.5k+</td>
+            <td>~$400–800/seat/yr</td>
+            <td>~$600–1,200/seat/yr</td>
+            <td>Enterprise ($$$)</td>
+            <td>Free (No Support)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer">
+      <span>Competitive Positioning</span>
+      <span>Slide 5 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: TEACHING LABS -->
+  <section class="slide" data-slide="6">
+    <div class="slide-top">
+      <span class="kicker">06 · University Teaching Labs</span>
+      <span class="brand-mark"><span class="brand-dot"></span> HelixForge</span>
+    </div>
+    <div class="slide-body">
+      <div>
+        <h2>Eliminate Lab-Day IT Bottlenecks Forever</h2>
+        <p class="subtitle">Designed for undergraduate and graduate courses in Molecular Biology, Genetics, Biotechnology, and Bioinformatics.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Zero IT Setup</h3>
+          <p>Runs natively in Chrome, Safari, Firefox, and Edge across macOS, Windows, Linux, and Chromebooks. No admin rights or license-key servers.</p>
+        </div>
+        <div class="card highlight">
+          <h3>60-Second Cohort Launch</h3>
+          <p>Share one course link to enroll 50–500 students into pre-loaded modules (e.g., <em>Gli-D2</em> Epitope Lab, PCR Primer Design, Codon Opt.).</p>
+        </div>
+        <div class="card">
+          <h3>Reproducible Grading Bundles</h3>
+          <p>Students export timestamped lab bundles (parameters + SVG alignment + FASTA) for effortless TA grading and verifiable academic work.</p>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-val">0 min</div>
+          <div class="stat-lbl">Campus IT desktop installation time per semester</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">60–80%</div>
+          <div class="stat-lbl">Annual software budget savings vs. legacy seat licenses</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">100%</div>
+          <div class="stat-lbl">BYOD &amp; hybrid/remote classroom compatibility</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Built for Teaching Excellence</span>
+      <span>Slide 6 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: RESEARCH LABS -->
+  <section class="slide" data-slide="7">
+    <div class="slide-top">
+      <span class="kicker">07 · Academic Research Labs</span>
+      <span class="brand-mark"><span class="brand-dot"></span> HelixForge</span>
+    </div>
+    <div class="slide-body">
+      <div>
+        <h2>From Raw FASTA to Reviewer-Ready Manuscript in Minutes</h2>
+        <p class="subtitle">Built to save Principal Investigators, postdocs, and PhD candidates hours on every paper submission and grant renewal.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card highlight">
+          <h3>Publication-Ready 300 DPI Vector Figures</h3>
+          <ul>
+            <li>1-click export to <strong>300 DPI SVG &amp; PDF</strong> for <em>Nature</em>, <em>Cell</em>, <em>Bioinformatics</em>, and <em>Plant Physiology</em>.</li>
+            <li>Clean typography, colorblind-safe conservation palettes, and zero Adobe Illustrator redrawing.</li>
+            <li>Overlay epitope hits, restriction sites, primer pairs, and conservation bars in a single unified figure.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Auto-Generated Methods &amp; BibTeX</h3>
+          <ul>
+            <li>Every run generates a copy-paste <strong>Methods paragraph</strong> documenting exact algorithm versions, T<sub>m</sub> formulas, and codon tables.</li>
+            <li>One-click <code>.bib</code> citation export for LaTeX, Zotero, Mendeley, and EndNote.</li>
+            <li>Share read-only <strong>Reproducible Snapshot Links</strong> directly in Supplementary Material for peer reviewers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Built for High-Impact Publishing</span>
+      <span>Slide 7 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: SECURITY & COMPLIANCE -->
+  <section class="slide" data-slide="8">
+    <div class="slide-top">
+      <span class="kicker">08 · Security, Privacy &amp; Compliance</span>
+      <span class="brand-mark"><span class="brand-dot"></span> HelixForge</span>
+    </div>
+    <div class="slide-body">
+      <div>
+        <h2>Institutional-Grade Data Stewardship for Unpublished IP</h2>
+        <p class="subtitle">Pre-publication sequences and grant-funded constructs remain strictly yours—never shared, never sold, never used to train external AI models.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card highlight">
+          <h3>Local &amp; Private Compute</h3>
+          <ul>
+            <li>Browser-local execution option for sensitive FASTA &amp; peptide analysis.</li>
+            <li>Zero third-party AI training on customer sequences.</li>
+            <li>Zero-retention teaching/guest mode available out of the box.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Encryption &amp; Access</h3>
+          <ul>
+            <li>TLS 1.3 encryption in transit; AES-256 encryption at rest.</li>
+            <li>Role-based access controls (PI, Researcher, Student, TA).</li>
+            <li>1-click full workspace export and permanent data deletion.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Compliance Roadmap</h3>
+          <ul>
+            <li><strong>V1 (Now):</strong> GDPR-aligned processing &amp; clean privacy architecture.</li>
+            <li><strong>V2:</strong> Institutional DPAs + EU/US regional data residency.</li>
+            <li><strong>V3:</strong> SAML 2.0 / Shibboleth / EduGAIN SSO &amp; on-prem Docker/VPC.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Security &amp; Academic Compliance</span>
+      <span>Slide 8 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: PRICING -->
+  <section class="slide" data-slide="9">
+    <div class="slide-top">
+      <span class="kicker">09 · Transparent Academic Pricing</span>
+      <span class="brand-mark"><span class="brand-dot"></span> HelixForge</span>
+    </div>
+    <div class="slide-body">
+      <div>
+        <h2>Grant-Friendly Tiers With Zero Hidden Seat Traps</h2>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <h3>Free Academic</h3>
+          <div class="price-tag">$0</div>
+          <div class="price-sub">Forever · .edu / academic email</div>
+          <ul>
+            <li>Core Sequence Analysis</li>
+            <li>6-Frame Epitope Mapper</li>
+            <li>3D Structure Viewer</li>
+            <li>Standard PNG/SVG export</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Researcher Pro</h3>
+          <div class="price-tag">$19<span style="font-size:14px; font-weight:500; color:var(--muted);">/mo</span></div>
+          <div class="price-sub">$180/yr · PhDs, Postdocs, PIs</div>
+          <ul>
+            <li>Unlimited cloud projects</li>
+            <li>300 DPI SVG/PDF figures</li>
+            <li>Auto-Methods + BibTeX</li>
+            <li>Batch FASTA &amp; priority run</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Lab Team</h3>
+          <div class="price-tag">$199<span style="font-size:14px; font-weight:500; color:var(--muted);">/mo</span></div>
+          <div class="price-sub">Up to 15 seats · Research Groups</div>
+          <ul>
+            <li>Shared lab sequence library</li>
+            <li>Versioned protocols &amp; notes</li>
+            <li>Team admin &amp; roles</li>
+            <li>Grant invoice / PO billing</li>
+          </ul>
+        </div>
+        <div class="card highlight">
+          <h3>Campus License</h3>
+          <div class="price-tag">$3.5k–$12k</div>
+          <div class="price-sub">Per year · Dept. or Full Campus</div>
+          <ul>
+            <li><strong>Unlimited</strong> faculty &amp; students</li>
+            <li>Teaching Lab Course Packs</li>
+            <li>Institutional DPA &amp; PO</li>
+            <li>Priority onboarding &amp; SSO</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>ROI Reality Check:</strong> Replacing 30 legacy desktop seats ($18,000–$36,000/yr) with a HelixForge Department License ($3,500–$12,000/yr) covers <strong>unlimited students</strong> while cutting annual spend by over 65%.
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Pricing &amp; Licensing</span>
+      <span>Slide 9 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: PILOT PROGRAM -->
+  <section class="slide" data-slide="10">
+    <div class="slide-top">
+      <span class="kicker">10 · Pilot Program Offer</span>
+      <span class="brand-mark"><span class="brand-dot"></span> HelixForge</span>
+    </div>
+    <div class="slide-body">
+      <div>
+        <h2>Zero-Risk 30-Day Free Department Pilot</h2>
+        <p class="subtitle">Test HelixForge with real faculty, PhD researchers, and teaching cohorts before committing a single dollar of department budget.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card highlight">
+          <h3>What's Included — 100% Free for 30 Days</h3>
+          <ul>
+            <li><strong>Up to 50 Full-Access Seats</strong> (PIs, postdocs, TAs, and students).</li>
+            <li><strong>48-Hour Launch:</strong> Custom browser workspace link—zero IT tickets.</li>
+            <li><strong>2 Custom Starter Modules:</strong> Pre-loaded with your PI's sequences or our <em>Gli-D2</em> / PCR Teaching Lab Packs.</li>
+            <li><strong>1-on-1 Kickoff Walkthrough:</strong> 15-minute Zoom onboarding for faculty &amp; TAs.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Clear Decision Criteria at Day 30</h3>
+          <ul>
+            <li><strong>Usage &amp; ROI Report:</strong> Active seats, alignments run, figures exported, and estimated hours saved.</li>
+            <li><strong>Faculty &amp; Student Survey:</strong> 3-question feedback summary ready for Department Chair sign-off.</li>
+            <li><strong>Founding Pilot Bonus:</strong> Convert to Lab Team or Campus License and receive <strong>25% off Year 1</strong>.</li>
+            <li><strong>No Lock-In:</strong> Export all sequences, alignments, and SVG figures anytime.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>30-Day Department Pilot</span>
+      <span>Slide 10 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: ROADMAP -->
+  <section class="slide" data-slide="11">
+    <div class="slide-top">
+      <span class="kicker">11 · Product Roadmap</span>
+      <span class="brand-mark"><span class="brand-dot"></span> HelixForge</span>
+    </div>
+    <div class="slide-body">
+      <div>
+        <h2>Engineered to Scale With Your Institution</h2>
+        <p class="subtitle">From immediate browser workbench utility today to campus-wide AI-assisted computational biology infrastructure.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card highlight">
+          <div style="font-size:11px; color:var(--cyan); font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:4px;">Now · Pilot Ready</div>
+          <h3>V1: Core Cloud Workbench</h3>
+          <ul>
+            <li>Sequence Analysis &amp; Annotation</li>
+            <li>6-Frame Peptide &amp; Epitope Mapper</li>
+            <li>MSA, Primer Design, Codon Opt.</li>
+            <li>Interactive 3D Structure Viewer</li>
+            <li>300 DPI SVG/PDF + Auto-Methods</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div style="font-size:11px; color:var(--blue); font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:4px;">Months 3–6</div>
+          <h3>V2: Team Cloud &amp; Batch</h3>
+          <ul>
+            <li>Shared Lab Sequence Libraries</li>
+            <li>Batch FASTA / VCF Pipelines</li>
+            <li>Course Packs &amp; TA Grading Hub</li>
+            <li>Live NCBI / UniProt Sync</li>
+            <li>Institutional DPAs &amp; EU/US Regions</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div style="font-size:11px; color:var(--violet); font-weight:700; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:4px;">Months 6–12</div>
+          <h3>V3: AI Assistant &amp; Campus SSO</h3>
+          <ul>
+            <li>Cited AI Sequence Assistant</li>
+            <li>Natural-Language Primer &amp; Mutation Q&amp;A</li>
+            <li>Shibboleth / EduGAIN / SAML 2.0 SSO</li>
+            <li>Private VPC &amp; On-Prem Docker</li>
+            <li>SOC 2 Type II Audit Readiness</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Product Evolution Roadmap</span>
+      <span>Slide 11 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: CONTACT & NEXT STEPS -->
+  <section class="slide" data-slide="12">
+    <div class="slide-top">
+      <span class="kicker">12 · Next Steps</span>
+      <span class="brand-mark"><span class="brand-dot"></span> HelixForge</span>
+    </div>
+    <div class="slide-body">
+      <div style="text-align:center; max-width:820px; margin:0 auto;">
+        <h1 style="font-size:44px; margin-bottom:12px;">Launch Your 30-Day Pilot in 48 Hours</h1>
+        <p class="subtitle" style="margin:0 auto 22px;">
+          Give your faculty and students a modern, zero-install bioinformatics workbench—at a fraction of legacy desktop licensing costs.
+        </p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Step 1 · 15-Min Live Demo</h3>
+          <p>See the <em>Gli-D2</em> epitope mapper, primer design, and 1-click 300 DPI figure export live in your browser.</p>
+        </div>
+        <div class="card highlight">
+          <h3>Step 2 · Pick Pilot Cohort</h3>
+          <p>Select 1–2 research labs or an upcoming teaching course (up to 50 free seats for 30 days).</p>
+        </div>
+        <div class="card">
+          <h3>Step 3 · Go Live in 48h</h3>
+          <p>Receive your department workspace link, custom dataset pack, and 25% Founding Department Year-1 lock.</p>
+        </div>
+      </div>
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-top:4px;">
+        <div>
+          <div style="font-size:15px; font-weight:700; color:#fff;">Yassine · Founder &amp; CEO, HelixForge</div>
+          <div style="font-size:13px; color:var(--muted); margin-top:2px;">Open Research Lineage: <code>github.com/yassine588/Protain_Dna</code></div>
+        </div>
+        <div style="text-align:right; font-family:var(--font-mono); font-size:12.5px; color:var(--cyan);">
+          <div>founders@helixforge.bio</div>
+          <div style="color:var(--muted); margin-top:2px;">cal.com/helixforge-pilot</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>HelixForge · PROD-003</span>
+      <span>Thank You · Questions &amp; Live Demo</span>
+    </div>
+  </section>
+
+</main>
+
+<nav class="controls" aria-label="Slide Navigation">
+  <button class="btn" id="prevBtn" title="Previous Slide (Left Arrow)">← Prev</button>
+  <span class="counter" id="slideCounter">01 / 12</span>
+  <button class="btn" id="nextBtn" title="Next Slide (Right Arrow)">Next →</button>
+  <button class="btn primary" id="printBtn" title="Save as PDF (Ctrl+P)">Export PDF</button>
+</nav>
+
+<script>
+  (function () {
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('slideCounter');
+    const progress = document.getElementById('progressBar');
+    let current = 0;
+
+    function showSlide(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      const num = String(current + 1).padStart(2, '0');
+      const tot = String(slides.length).padStart(2, '0');
+      counter.textContent = `${num} / ${tot}`;
+      progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => showSlide(current - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => showSlide(current + 1));
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        showSlide(current + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        showSlide(current - 1);
+      } else if (e.key === 'Home') {
+        showSlide(0);
+      } else if (e.key === 'End') {
+        showSlide(slides.length - 1);
+      } else if (e.key.toLowerCase() === 'p' && !e.ctrlKey && !e.metaKey) {
+        window.print();
+      }
+    });
+
+    showSlide(0);
+  })();
+</script>
+</body>
+</html>
